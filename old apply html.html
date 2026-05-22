@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Apply - Hot Beans Web</title>
+    <link rel="stylesheet" href="apply.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+</head>
+<body>
+
+    <header>
+        <nav class="top-nav">
+            <a href="index.html" class="nav-link"><i class="fa-solid fa-house"></i><span>Home</span></a>
+            <a href="trainees.html" class="nav-link"><i class="fa-solid fa-users"></i><span>Team</span></a>
+            <a href="vacancies.html" class="nav-link"><i class="fa-solid fa-magnifying-glass"></i><span>Vacancies</span></a>
+            <a href="courses.html" class="nav-link"><i class="fa-solid fa-layer-group"></i><span>Courses</span></a>
+            <a href="apply.html" class="nav-link active"><i class="fa-solid fa-briefcase"></i><span>Apply</span></a>
+        </nav>
+    </header>
+
+    <main>
+        <section class="hero">
+            <h1>Apply now</h1>
+            <div class="line"></div>
+        </section>
+
+        <section class="form-section">
+            <form id="applicationForm">
+                <div class="form-grid">
+                    <div class="left-column">
+                        <input type="text" id="firstName" name="firstName" placeholder="First name.." required>
+                        <input type="text" id="address1" name="address1" placeholder="Home address.." required>
+                        <input type="tel" id="phone" name="phone" placeholder="Phone number.." required>
+                        <select id="jobRole" name="jobRole" required>
+                            <option value="">Select Job Opening</option>
+                            <option value="Lead Developer">Lead Developer</option>
+                            <option value="Senior Web Developer">Senior Web Developer</option>
+                            <option value="Junior Web Developer">Junior Web Developer</option>
+                            <option value="Apprentice Web Developer">Apprentice Web Developer</option>
+                        </select>
+                    </div>
+
+                    <div class="middle-column">
+                        <textarea id="reason" name="reason" placeholder="Why do you want to work here?.." required></textarea>
+                        <textarea id="suitable" name="suitable" placeholder="Why would you be a suitable employee?.." required></textarea>
+                    </div>
+
+                    <div class="right-column">
+                        <input type="text" id="lastName" name="lastName" placeholder="Last name.." required>
+                        <input type="text" id="dob" name="dob" placeholder="Date of birth.." required>
+                        <input type="email" id="email" name="email" placeholder="Email address.." required>
+                        <input type="text" id="address2" name="address2" placeholder="Home address.." required>
+                    </div>
+                </div>
+
+                <div class="upload-area">
+                    <p>Please attach CV and Cover Letter as <strong>One File</strong></p>
+
+                    <div class="custom-upload">
+                        <label for="cvFile" class="file-label">Choose file</label>
+                        <span id="fileName">No file chosen</span>
+                    </div>
+
+                    <input type="file" id="cvFile" name="cvFile" accept=".pdf,.doc,.docx" required>
+                </div>
+
+                <div class="submit-area">
+                    <button type="submit">Submit</button>
+                </div>
+
+                <p id="formMessage"></p>
+            </form>
+        </section>
+    </main>
+
+    <footer>
+        <div class="footer-text">
+            <p>&copy; 2026 Hot Beans Web — All rights reserved</p>
+            <p>Contact us: careers@hotbeansweb.co.uk</p>
+        </div>
+
+        <div class="social-icons">
+            <a href="https://www.linkedin.com/company/hotbeansweb" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-linkedin-in"></i></a>
+            <a href="https://x.com/hotbeansweb" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-x-twitter"></i></a>
+            <a href="https://www.facebook.com/hotbeansweb" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-facebook-f"></i></a>
+            <a href="https://www.instagram.com/hotbeansweb" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-instagram"></i></a>
+            <a href="https://www.tiktok.com/@hotbeansweb" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-tiktok"></i></a>
+        </div>
+    </footer>
+
+    <script>
+        const form = document.getElementById("applicationForm");
+        const message = document.getElementById("formMessage");
+        const fileInput = document.getElementById("cvFile");
+        const fileName = document.getElementById("fileName");
+
+        fileInput.addEventListener("change", function () {
+            if (fileInput.files.length > 0) {
+                fileName.textContent = fileInput.files[0].name;
+            } else {
+                fileName.textContent = "No file chosen";
+            }
+        });
+
+        form.addEventListener("submit", function(event) {
+            event.preventDefault();
+
+            const requiredFields = form.querySelectorAll("input[required], textarea[required], select[required]");
+            let isValid = true;
+
+            requiredFields.forEach(field => {
+                if (!field.value.trim()) {
+                    isValid = false;
+                }
+            });
+
+            if (fileInput.files.length === 0) {
+                isValid = false;
+            }
+
+            if (!isValid) {
+                message.textContent = "Please complete all fields and attach your file.";
+                message.style.color = "#8a1f1f";
+                return;
+            }
+
+            message.textContent = "Application submitted successfully!";
+            message.style.color = "#2f5f1d";
+            form.reset();
+            fileName.textContent = "No file chosen";
+        });
+    </script>
+
+</body>
+</html>

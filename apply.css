@@ -1,0 +1,349 @@
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: linear-gradient(180deg, #e1ab1f 0%, #e4af22 100%);
+    color: #111111;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    overflow-x: hidden;
+    position: relative;
+}
+
+.animated-bg {
+    position: fixed;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.blob {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(80px);
+    opacity: 0.22;
+    animation-timing-function: ease-in-out;
+    animation-iteration-count: infinite;
+    animation-direction: alternate;
+}
+
+.blob-1 {
+    width: 320px;
+    height: 320px;
+    background: rgba(255, 236, 140, 0.85);
+    top: 8%;
+    left: 8%;
+    animation: floatBlob1 18s infinite alternate;
+}
+
+.blob-2 {
+    width: 420px;
+    height: 420px;
+    background: rgba(255, 193, 7, 0.45);
+    top: 48%;
+    left: -8%;
+    animation: floatBlob2 22s infinite alternate;
+}
+
+.blob-3 {
+    width: 360px;
+    height: 360px;
+    background: rgba(255, 214, 80, 0.55);
+    top: 10%;
+    right: 4%;
+    animation: floatBlob3 20s infinite alternate;
+}
+
+.blob-4 {
+    width: 320px;
+    height: 320px;
+    background: rgba(214, 145, 0, 0.28);
+    bottom: 2%;
+    right: 14%;
+    animation: floatBlob4 24s infinite alternate;
+}
+
+.site-header,
+.main-content,
+.site-footer {
+    position: relative;
+    z-index: 1;
+}
+
+.site-header {
+    width: 100%;
+    padding: 22px 40px 0 40px;
+}
+
+.top-nav {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.nav-link {
+    text-decoration: none;
+    color: #111111;
+    font-size: 15px;
+    font-weight: 600;
+    padding: 10px 14px;
+    border-radius: 999px;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    transition: background-color 0.25s ease, transform 0.25s ease;
+}
+
+.nav-link:hover {
+    background: rgba(255, 255, 255, 0.28);
+    transform: translateY(-2px);
+}
+
+.nav-link.active {
+    background-color: rgba(255, 255, 255, 0.36);
+}
+
+.nav-link i {
+    font-size: 16px;
+}
+
+.main-content {
+    flex: 1;
+    width: min(1100px, calc(100% - 48px));
+    margin: 0 auto;
+    padding: 10px 0 28px;
+}
+
+.hero {
+    text-align: center;
+    margin-bottom: 24px;
+}
+
+.eyebrow {
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    margin: 0 0 10px 0;
+    opacity: 0.9;
+}
+
+.hero h1 {
+    font-size: clamp(3rem, 5vw, 5rem);
+    margin: 18px 0 8px 0;
+    font-weight: 800;
+    line-height: 1.05;
+}
+
+.line {
+    width: min(100%, 620px);
+    height: 5px;
+    background-color: #111111;
+    margin: 0 auto 18px auto;
+    border-radius: 999px;
+}
+
+.hero-text {
+    max-width: 720px;
+    margin: 0 auto;
+    font-size: 18px;
+    line-height: 1.5;
+}
+
+.form-section {
+    width: 100%;
+}
+
+.form-embed-card {
+    background: rgba(240, 180, 42, 0.72);
+    border-radius: 28px;
+    padding: 20px 18px;
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.08);
+    backdrop-filter: blur(4px);
+    max-width: 760px;
+    margin: 0 auto;
+}
+
+.form-embed-card h2 {
+    margin: 0 0 8px 0;
+    font-size: 28px;
+    text-align: center;
+}
+
+.form-intro {
+    max-width: 620px;
+    margin: 0 auto 14px auto;
+    text-align: center;
+    font-size: 15px;
+    line-height: 1.45;
+}
+
+.typeform-wrap {
+    width: 100%;
+    border-radius: 20px;
+    overflow: hidden;
+    background: transparent;
+}
+
+.typeform-wrap div[data-tf-live] {
+    width: 100%;
+    min-height: 0;
+    display: block;
+}
+
+.site-footer {
+    position: relative;
+    padding: 12px 24px 14px 24px;
+    min-height: 64px;
+}
+
+.footer-text {
+    text-align: center;
+    font-size: 10px;
+    line-height: 1.5;
+}
+
+.footer-text p {
+    margin: 0;
+}
+
+.social-icons {
+    position: absolute;
+    right: 18px;
+    bottom: 12px;
+    display: flex;
+    gap: 6px;
+}
+
+.social-icons a {
+    width: 32px;
+    height: 32px;
+    background-color: #111111;
+    color: white;
+    text-decoration: none;
+    border-radius: 6px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 16px;
+    transition: transform 0.25s ease, background-color 0.25s ease;
+}
+
+.social-icons a:hover {
+    transform: translateY(-3px);
+    background: #000000;
+}
+
+@keyframes floatBlob1 {
+    from {
+        transform: translate(0, 0) scale(1);
+    }
+    to {
+        transform: translate(80px, 60px) scale(1.15);
+    }
+}
+
+@keyframes floatBlob2 {
+    from {
+        transform: translate(0, 0) scale(1);
+    }
+    to {
+        transform: translate(110px, -70px) scale(1.08);
+    }
+}
+
+@keyframes floatBlob3 {
+    from {
+        transform: translate(0, 0) scale(1);
+    }
+    to {
+        transform: translate(-90px, 80px) scale(1.12);
+    }
+}
+
+@keyframes floatBlob4 {
+    from {
+        transform: translate(0, 0) scale(1);
+    }
+    to {
+        transform: translate(-70px, -60px) scale(1.14);
+    }
+}
+
+@media (max-width: 900px) {
+    .site-header {
+        padding: 22px 24px 0 24px;
+    }
+
+    .top-nav {
+        justify-content: center;
+    }
+
+    .main-content {
+        width: calc(100% - 32px);
+    }
+}
+
+@media (max-width: 560px) {
+    .hero-text {
+        font-size: 15px;
+    }
+
+    .form-embed-card {
+        padding: 16px 12px;
+        max-width: 100%;
+    }
+
+    .form-embed-card h2 {
+        font-size: 24px;
+    }
+
+    .form-intro {
+        font-size: 14px;
+        margin-bottom: 12px;
+    }
+
+    .site-footer {
+        padding-bottom: 78px;
+    }
+
+    .social-icons {
+        left: 50%;
+        right: auto;
+        transform: translateX(-50%);
+    }
+
+    .blob-1,
+    .blob-2,
+    .blob-3,
+    .blob-4 {
+        width: 220px;
+        height: 220px;
+        filter: blur(55px);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation: none !important;
+        transition: none !important;
+        scroll-behavior: auto !important;
+    }
+
+    .blob {
+        opacity: 0.12;
+    }
+}

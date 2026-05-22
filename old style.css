@@ -1,0 +1,145 @@
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background-color: #e1ab1f;
+    color: black;
+    text-align: center;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+header {
+    padding: 32px 70px 0 70px;
+}
+
+nav {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 30px;
+}
+
+nav a {
+    text-decoration: none;
+    color: black;
+    font-size: 18px;
+    font-weight: 500;
+}
+
+nav i {
+    font-size: 22px;
+    margin-right: 8px;
+}
+
+main {
+    margin-top: 70px;
+    flex: 1;
+}
+
+.hero h1 {
+    font-size: 78px;
+    margin-bottom: 22px;
+    font-weight: 700;
+}
+
+.line {
+    width: 46%;
+    height: 5px;
+    background-color: black;
+    margin: 0 auto 35px auto;
+}
+
+.hero p {
+    font-size: 26px;
+    line-height: 1.45;
+    max-width: 900px;
+    margin: 0 auto 40px auto;
+}
+
+.top-buttons,
+.cards {
+    width: fit-content;
+    margin-left: auto;
+    margin-right: auto;
+    display: grid;
+    grid-template-columns: repeat(4, 220px);
+    gap: 24px;
+    justify-content: center;
+}
+
+.top-buttons {
+    margin-bottom: 18px;
+}
+
+.mini-btn {
+    display: inline-block;
+    background-color: #f2c51f;
+    color: black;
+    text-decoration: none;
+    padding: 12px 24px;
+    border-radius: 24px;
+    font-size: 22px;
+    font-weight: 500;
+    text-align: center;
+}
+
+.mini-btn i {
+    margin-right: 8px;
+}
+
+.card-link {
+    text-decoration: none;
+    color: black;
+}
+
+.card {
+    background-color: #d79a07;
+    width: 220px;
+    height: 190px;
+    padding: 20px 18px;
+    border-radius: 28px;
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.card p {
+    font-size: 18px;
+    line-height: 1.5;
+    margin: 0;
+}
+
+footer {
+    position: relative;
+    padding: 30px 40px 25px 40px;
+    min-height: 90px;
+}
+
+.footer-text {
+    text-align: center;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.social-icons {
+    position: absolute;
+    right: 40px;
+    bottom: 25px;
+    display: flex;
+    gap: 10px;
+}
+
+.social-icons a {
+    width: 42px;
+    height: 42px;
+    background-color: black;
+    color: white;
+    text-decoration: none;
+    border-radius: 8px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 24px;
+}
